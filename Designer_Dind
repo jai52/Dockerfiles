@@ -1,0 +1,12 @@
+FROM docker:dind
+RUN apk add aspnetcore6-runtime
+COPY . /app
+WORKDIR /app
+ENV ASPNETCORE_ENVIRONMENT=Cloud
+ENV ASPNETCORE_URLS=http://+:80
+RUN echo '#!/bin/bash' >> /app/entrypoint.sh
+RUN echo 'dotnet /app/Ample.Engine.Designer.Web.dll &' >> /app/entrypoint.sh
+RUN echo 'sh /usr/local/bin/dockerd-entrypoint.sh' >> /app/entrypoint.sh
+RUN echo 'wait' >> /app/entrypoint.sh
+RUN chmod +x entrypoint.sh
+ENTRYPOINT ["sh", "entrypoint.sh"]

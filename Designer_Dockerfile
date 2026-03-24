@@ -1,0 +1,7 @@
+FROM amplelogic/ampledocker:tagname
+COPY . /app
+WORKDIR /app
+ENV ASPNETCORE_ENVIRONMENT=Cloud
+ENV ASPNETCORE_URLS=http://+:80
+RUN chmod +x entrypoint.sh
+ENTRYPOINT ["sh", "entrypoint.sh"]

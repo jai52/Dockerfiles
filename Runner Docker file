@@ -1,0 +1,4 @@
+FROM ample.azurecr.io/ample.runner.web:latest
+COPY ./server/Output/PackageTestApp2add.dll /app/Plugins
+COPY ./client/Extensions/. /app/ClientCode/PackageTestApp2add
+WORKDIR /app

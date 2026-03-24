@@ -1,0 +1,78 @@
+#!/bin/bash
+
+dotnet publish Ample.Admin.Web
+dotnet publish Ample.Analytics.Web
+dotnet publish Ample.Applications.Web
+dotnet publish Ample.Auth.Web
+dotnet publish Ample.Engine.Designer.Web
+dotnet publish Ample.Engin.Runner.Web
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Admin.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+echo FROM mcr.microsoft.com/dotnet/aspnet:6.0 > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENTRYPOINT [\"dotnet\", \"Ample.Admin.Web.dll\"] >> Dockerfile
+docker build -t ample.admin.web .
+docker tag ample.admin.web ample.azurecr.io/ample.admin.web:latest
+docker push ample.azurecr.io/ample.admin.web:latest
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Analytics.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+echo FROM mcr.microsoft.com/dotnet/aspnet:6.0 > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENTRYPOINT [\"dotnet\", \"Ample.Analytics.Web.dll\"] >> Dockerfile
+docker build -t ample.analytics.web .
+docker tag ample.analytics.web ample.azurecr.io/ample.analytics.web:latest
+docker push ample.azurecr.io/ample.analytics.web:latest
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Applications.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+echo FROM mcr.microsoft.com/dotnet/aspnet:6.0 > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENTRYPOINT [\"dotnet\", \"Ample.Applications.Web.dll\"] >> Dockerfile
+docker build -t ample.applications.web .
+docker tag ample.applications.web ample.azurecr.io/ample.applications.web:latest
+docker push ample.azurecr.io/ample.applications.web:latest
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Auth.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+echo FROM mcr.microsoft.com/dotnet/aspnet:6.0 > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENTRYPOINT [\"dotnet\", \"Ample.Auth.Web.dll\"] >> Dockerfile
+docker build -t ample.auth.web .
+docker tag ample.auth.web ample.azurecr.io/ample.auth.web:latest
+docker push ample.azurecr.io/ample.auth.web:latest
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Engine.Designer.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+cp Ample.Engine.Designer.dll Plugins/
+echo FROM amplelogic/ampledocker:tagname > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENV ASPNETCORE_URLS=http://+:80 >> Dockerfile
+echo RUN chmod +x entrypoint.sh >> Dockerfile
+echo ENTRYPOINT [\"sh\", \"entrypoint.sh\"] >> Dockerfile
+echo RUN apk add nodejs & apk add npm & npm install -g typescript >> Dockerfile
+docker build -t ample.designer.web .
+docker tag ample.designer.web ample.azurecr.io/ample.designer.web:latest
+docker push ample.azurecr.io/ample.designer.web:latest
+
+cd /var/lib/jenkins/workspace/Server_App/Ample.Engin.Runner.Web/bin/Debug/net6.0/publish
+mkdir Plugins
+echo FROM mcr.microsoft.com/dotnet/aspnet:6.0 > Dockerfile
+echo COPY / app/ >> Dockerfile
+echo WORKDIR /app >> Dockerfile
+echo ENV ASPNETCORE_ENVIRONMENT=Cloud >> Dockerfile
+echo ENTRYPOINT [\"dotnet\", \"Ample.Engine.Runner.Web.dll\"] >> Dockerfile
+docker build -t ample.runner.web .
+docker tag ample.runner.web ample.azurecr.io/ample.runner.web:latest
+docker push ample.azurecr.io/ample.runner.web:latest
